@@ -1,0 +1,78 @@
+pinky_camera_source:
+  ros__parameters:
+    image_topic: /camera/image_raw
+    camera_info_topic: /camera/camera_info
+    frame_id: front_camera_link
+    publish_rate: 10.0
+    horizontal_fov_deg: 66.0
+    # pinkylib.Camera rotates frames internally; undo it so this raw topic
+    # matches the direct-Picamera2 ArUco calibration/reference orientation.
+    rotate_180: true
+    encoding: bgr8
+
+pinky_yolo_detector:
+  ros__parameters:
+    model: ~/yolov8n.pt
+    image_topic: /camera/image_raw
+    detections_topic: /semantic_perception/detections
+    status_topic: /semantic_perception/detector_status
+    person_min_confidence: 0.35
+    chair_min_confidence: 0.30
+    image_size: 320
+    inference_period: 0.20
+    inference_gate_topic: /semantic_perception/inference_requested
+    inference_gate_timeout_seconds: 1.0
+    torch_threads: 2
+    device: cpu
+
+pinky_semantic_fusion:
+  ros__parameters:
+    detections_topic: /semantic_perception/detections
+    scan_topic: /scan
+    camera_info_topic: /camera/camera_info
+    path_topic: /plan
+    obstacles_topic: /semantic_perception/obstacles
+    people_topic: /semantic_perception/people
+    clearing_topic: /semantic_perception/clearing
+    person_on_path_topic: /semantic_perception/person_on_path
+    chair_on_path_topic: /semantic_perception/chair_on_path
+    health_topic: /semantic_perception/fusion_healthy
+    inference_gate_topic: /semantic_perception/inference_requested
+    markers_topic: /semantic_perception/markers
+    debug_topic: /semantic_perception/fusion_debug
+    global_frame: map
+    base_frame: base_footprint
+    camera_frame: front_camera_link
+    scan_frame_fallback: rplidar_link
+    image_width: 640
+    horizontal_fov_deg: 66.0
+    # The URDF rotates rplidar_link by pi relative to the forward camera.
+    # TF is preferred; this value is only used while that transform is missing.
+    camera_to_scan_yaw_fallback: 3.141592653589793
+    max_scan_age_seconds: 0.30
+    scan_history_seconds: 5.0
+    scan_timeout_seconds: 1.0
+    detection_timeout_seconds: 5.0
+    inference_gate_path_timeout_seconds: 5.0
+    inference_gate_corridor: 0.35
+    inference_gate_lookahead_distance: 1.50
+    inference_gate_hold_seconds: 3.0
+    inference_gate_scan_stride: 1
+    max_fusion_range: 2.50
+    person_obstacle_radius: 0.35
+    chair_obstacle_radius: 0.20
+    person_path_corridor: 0.35
+    chair_path_corridor: 0.25
+    path_lookahead_distance: 1.50
+    person_clear_seconds: 3.0
+    chair_consecutive_frames: 2
+    obstacle_hold_seconds: 0.60
+    ring_sample_count: 16
+    clearing_ray_count: 17
+
+pinky_buzzer_alert:
+  ros__parameters:
+    alert_topic: /semantic_navigation/person_alert
+    buzzer_value: 3
+    on_seconds: [0.12, 0.12, 0.22]
+    off_seconds: [0.08, 0.08]

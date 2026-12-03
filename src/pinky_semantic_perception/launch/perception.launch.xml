@@ -1,0 +1,47 @@
+<?xml version="1.0"?>
+<launch>
+  <arg name="use_sim_time" default="False"/>
+  <arg name="use_camera_source" default="True"/>
+  <arg name="use_buzzer" default="True"/>
+  <arg name="params_file"
+       default="$(find-pkg-share pinky_semantic_perception)/config/perception.yaml"/>
+  <arg name="model" default="~/yolov8n.pt"/>
+  <arg name="yolo_python"
+       default="/home/pinky/pinky-yolo-venv/bin/python"/>
+
+  <node if="$(var use_camera_source)"
+        pkg="pinky_semantic_perception"
+        exec="camera_source"
+        name="pinky_camera_source"
+        output="screen">
+    <param from="$(var params_file)"/>
+    <param name="use_sim_time" value="$(var use_sim_time)"/>
+  </node>
+
+  <node pkg="pinky_semantic_perception"
+        exec="yolo_detector"
+        name="pinky_yolo_detector"
+        launch-prefix="$(var yolo_python)"
+        output="screen">
+    <param from="$(var params_file)"/>
+    <param name="model" value="$(var model)"/>
+    <param name="use_sim_time" value="$(var use_sim_time)"/>
+  </node>
+
+  <node pkg="pinky_semantic_perception"
+        exec="semantic_fusion"
+        name="pinky_semantic_fusion"
+        output="screen">
+    <param from="$(var params_file)"/>
+    <param name="use_sim_time" value="$(var use_sim_time)"/>
+  </node>
+
+  <node if="$(var use_buzzer)"
+        pkg="pinky_semantic_perception"
+        exec="buzzer_alert"
+        name="pinky_buzzer_alert"
+        output="screen">
+    <param from="$(var params_file)"/>
+    <param name="use_sim_time" value="$(var use_sim_time)"/>
+  </node>
+</launch>
