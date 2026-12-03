@@ -42,24 +42,7 @@ DB-Hospital은 병원 환경에서 Pinky 모바일 로봇이 FMS(Fleet Managemen
 
 ## 시스템 구조
 
-```mermaid
-flowchart TD
-    FMS[외부 FMS] <-->|작업 명령 / ACK / 결과 / 상태| Executor[FMS Nav2 Executor]
-    Executor --> Nav[Nav2]
-    Map[지도 / Keepout Mask] --> Nav
-    Lidar[LiDAR] --> Fusion[Semantic Fusion]
-    Camera[RGB Camera] --> YOLO[YOLO Detector]
-    YOLO --> Fusion
-    Nav -->|주행 경로| Fusion
-    Fusion -->|장애물 / 사람 감지| Nav
-    Dock[Docking Coordinator] --> Nav
-    Camera --> ArUco[ArUco Tracker]
-    ArUco --> Control[Docking Controller]
-    Range[초음파 센서] --> Control
-    Dock --> Control
-    Nav --> Robot[Pinky]
-    Control --> Robot
-```
+![DB-Hospital 시스템 아키텍처](docs/system_architecture.webp)
 
 ## FMS 통신
 
@@ -137,19 +120,6 @@ Nav2의 지도 기반 위치 접근과 카메라 기반 마커 인식을 결합�
 - Reprojection Error, Pose Quality, 검출 유효 시간으로 마커 관측값을 검증합니다.
 
 ### 현재 실행 방식
-
-```mermaid
-flowchart TD
-    A[Nav2로 도킹 접근 지점 이동] --> B[목표 자세 확인]
-    B --> C[ArUco Tracker 활성화]
-    C --> D{마커 및 거리값 유효?}
-    D -->|아니요| E[정지 후 측정 대기]
-    E --> D
-    D -->|예| F[직선 후진]
-    F --> G{초음파 거리 임계값 충족?}
-    G -->|아니요| F
-    G -->|예| H[도킹 종료]
-```
 
 현재 `docking_monitor.launch.py`는 Nav2 접근, ArUco 최초 인식 확인 후 초음파 거리값에 따라 직선 후진 및 정지를 수행합니다. 초음파 센서값의 중앙값 필터링과 연속 샘플 확인, 센서 타임아웃 및 전체 도킹 타임아웃을 적용합니다. 별도의 자세 오차 기반 도킹 제어 및 IR 제어 모듈도 저장소에 포함되어 있지만, 현재 launch의 주 제어기는 `UltrasonicDockingController`입니다.
 
