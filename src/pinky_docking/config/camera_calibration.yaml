@@ -1,0 +1,22 @@
+image_width: 640
+image_height: 480
+camera_name: pinky_picamera
+camera_matrix:
+  rows: 3
+  cols: 3
+  data: [652.1104417076001, 0.0, 351.7391744780043, 0.0, 655.755446814285, 219.6573056205592, 0.0, 0.0, 1.0]
+distortion_model: plumb_bob
+distortion_coefficients:
+  rows: 1
+  cols: 5
+  data: [0.413423495350639, -1.0509158530660305, -0.024774690840036372, 0.01591515826163427, 1.195716465949801]
+rectification_matrix:
+  rows: 3
+  cols: 3
+  data: [1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0]
+projection_matrix:
+  rows: 3
+  cols: 4
+  data: [652.1104417076001, 0.0, 351.7391744780043, 0.0, 0.0, 655.755446814285, 219.6573056205592, 0.0, 0.0, 0.0, 1.0, 0.0]
+calibration_rms_error: 0.7296492033813194
+mean_reprojection_error: 0.5955879962444306
