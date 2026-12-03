@@ -8,15 +8,15 @@ DB-Hospital은 병원 환경에서 Pinky 모바일 로봇이 FMS(Fleet Managemen
 
 | Keepout Filter 기반 진입 제한 | 자동 도킹 |
 | --- | --- |
-| [![Keepout Filter 시연](docs/demo/keepout.jpg)](docs/demo/keepout.mp4) | [![자동 도킹 시연](docs/demo/docking.jpg)](docs/demo/docking.mp4) |
+| ![Keepout Filter 시연](docs/demo/keepout.gif) | ![자동 도킹 시연](docs/demo/docking.gif) |
 | 진입 제한 영역을 고려한 자율주행 | 목표 지점 접근 및 충전 구역 도킹 |
 
-이미지를 클릭하면 각 시연 영상을 확인할 수 있습니다.
+두 시연 GIF는 README에서 자동으로 반복 재생됩니다.
 
 ## 목차
 
 - [주요 기능](#주요-기능)
-- [시스템 구조](#시스템-구조)
+- [소프트웨어 아키텍쳐](#소프트웨어-아키텍쳐)
 - [FMS 통신](#fms-통신)
 - [SLAM 및 Nav2 자율주행](#slam-및-nav2-자율주행)
 - [Keepout Filter](#keepout-filter)
@@ -40,7 +40,7 @@ DB-Hospital은 병원 환경에서 Pinky 모바일 로봇이 FMS(Fleet Managemen
 
 > 이 저장소는 FMS 전체 서버 및 관제 UI가 아닌 로봇 측 작업 실행, 주행, 인지와 도킹 모듈을 중심으로 구성되어 있습니다.
 
-## 시스템 구조
+## 소프트웨어 아키텍쳐
 
 ![DB-Hospital 시스템 아키텍처](docs/system_architecture.webp)
 
