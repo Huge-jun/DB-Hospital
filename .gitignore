@@ -1,0 +1,11 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+/build/
+/install/
+/log/
+/src/pinky_navigation/fms_task_receiver/inbox/
+/src/pinky_navigation/fms_task_receiver/execution/
+/src/pinky_navigation/fms_task_receiver/events.jsonl
+/src/pinky_navigation/fms_task_receiver/execution_events.jsonl
+/src/pinky_navigation/fms_task_receiver/robot_status.json
