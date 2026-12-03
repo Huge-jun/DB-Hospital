@@ -1,0 +1,13 @@
+fms_nav2_executor:
+  ros__parameters:
+    data_dir: "/home/pinky/pinky_pro/src/pinky_pro/pinky_navigation/fms_task_receiver"
+    global_frame: "map"
+    robot_base_frame: "base_footprint"
+    expected_map_id: ""
+    expected_map_revision: ""
+    nav2_server_timeout: 20.0
+    max_queue_size: 10
+    allow_retry: false
+    navigate_to_pose_action: "navigate_to_pose"
+    navigate_through_poses_action: "navigate_through_poses"
+

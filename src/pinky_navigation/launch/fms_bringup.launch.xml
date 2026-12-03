@@ -1,0 +1,29 @@
+<?xml version="1.0"?>
+<launch>
+    <arg name="namespace" default=""/>
+    <arg name="map" default="$(find-pkg-share pinky_navigation)/map/1f_map_f.yaml"/>
+    <arg name="keepout_mask" default="$(find-pkg-share pinky_navigation)/map/1f_filter_mask.yaml"/>
+    <arg name="use_sim_time" default="False"/>
+    <arg name="params_file" default="$(find-pkg-share pinky_navigation)/params/nav2_params.yaml"/>
+    <arg name="fms_params_file" default="$(find-pkg-share pinky_navigation)/params/fms_executor_params.yaml"/>
+    <arg name="autostart" default="True"/>
+
+    <include file="$(find-pkg-share pinky_navigation)/launch/bringup_launch.xml">
+        <arg name="namespace" value="$(var namespace)"/>
+        <arg name="map" value="$(var map)"/>
+        <arg name="keepout_mask" value="$(var keepout_mask)"/>
+        <arg name="use_sim_time" value="$(var use_sim_time)"/>
+        <arg name="params_file" value="$(var params_file)"/>
+        <arg name="autostart" value="$(var autostart)"/>
+    </include>
+
+    <node pkg="pinky_navigation"
+          exec="fms_nav2_executor"
+          name="fms_nav2_executor"
+          namespace="$(var namespace)"
+          output="screen">
+        <param from="$(var fms_params_file)"/>
+        <param name="use_sim_time" value="$(var use_sim_time)"/>
+    </node>
+</launch>
+
