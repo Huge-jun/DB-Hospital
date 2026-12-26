@@ -2,7 +2,7 @@
 
 **ROS 2 기반 병원 다중 로봇 관제 연동 및 자율주행 시스템**
 
-DB-Hospital은 병원 환경에서 Pinky 모바일 로봇이 FMS(Fleet Management System)의 작업 명령을 받아 자율주행하고, 주행 중 장애물을 인식하며 지정된 위치에 도킹하도록 구현한 프로젝트입니다. SLAM과 Nav2를 기반으로 주행 환경을 구성하고, 카메라와 LiDAR를 결합한 객체 인식 및 ArUco 기반 도킹 기능을 개발했습니다.
+Pinky 모바일 로봇이 병원 관제 시스템(FMS)의 명령을 받아 목적지로 이동하고 충전 구역에 도킹하는 팀 프로젝트입니다. 저는 시스템 아키텍처를 설계하고, 지도 작성부터 주행 중 장애물 대응과 최종 도킹까지 로봇의 이동을 담당했습니다.
 
 ## 시연 영상
 
@@ -13,10 +13,22 @@ DB-Hospital은 병원 환경에서 Pinky 모바일 로봇이 FMS(Fleet Managemen
 
 두 시연 GIF는 README에서 자동으로 반복 재생됩니다.
 
+## 내가 맡은 부분 · 박태준
+
+| 담당 영역 | 설계와 구현 | 관련 코드 |
+|---|---|---|
+| 시스템 아키텍처 설계 | 관제 명령, 인식 결과, 주행과 도킹을 연결하는 ROS 2 시스템 설계 | [시스템 구성도](#소프트웨어-아키텍처) |
+| SLAM 및 Nav2 | 지도 작성, 위치 추정, 경로 계획과 추종을 구성하고 주행 파라미터 튜닝 | [SLAM 설정](src/pinky_navigation/params/mapper_params.yaml) · [Nav2 설정](src/pinky_navigation/params/nav2_params.yaml) |
+| 장애물 회피·대기 | 검출된 장애물 정보를 주행 비용 지도에 반영하고 경로상 사람 감지 시 대기한 뒤 남은 경로로 복귀 | [주행 상태 제어](src/pinky_navigation/semantic_nav/semantic_nav_proxy.py) |
+| Keepout Filter | 물리적 장벽이 없는 출입 제한 구역을 마스크로 정의하고 전역·지역 비용 지도에 적용 | [제한 구역 마스크](src/pinky_navigation/map/1f_filter_mask.yaml) |
+| ArUco 기반 도킹 | Nav2로 도킹 위치에 접근하고 마커 인식 후 초음파 거리로 후진과 정지 제어 | [마커 검출](src/pinky_docking/pinky_docking/aruco_detector.py) · [도킹 제어](src/pinky_docking/pinky_docking/ultrasonic_docking.py) |
+
+**팀원과의 역할 분담** — 장애물 검출은 팀원이 담당했습니다. 저는 검출 결과를 받아 로봇이 경로를 바꿔 회피할지, 멈춰 기다릴지 결정하고 주행을 재개하는 부분을 구현했습니다.
+
 ## 목차
 
 - [주요 기능](#주요-기능)
-- [소프트웨어 아키텍쳐](#소프트웨어-아키텍쳐)
+- [소프트웨어 아키텍처](#소프트웨어-아키텍처)
 - [FMS 통신](#fms-통신)
 - [SLAM 및 Nav2 자율주행](#slam-및-nav2-자율주행)
 - [Keepout Filter](#keepout-filter)
@@ -40,7 +52,7 @@ DB-Hospital은 병원 환경에서 Pinky 모바일 로봇이 FMS(Fleet Managemen
 
 > 이 저장소는 FMS 전체 서버 및 관제 UI가 아닌 로봇 측 작업 실행, 주행, 인지와 도킹 모듈을 중심으로 구성되어 있습니다.
 
-## 소프트웨어 아키텍쳐
+## 소프트웨어 아키텍처
 
 ![DB-Hospital 시스템 아키텍처](docs/system_architecture.webp)
 
@@ -95,6 +107,8 @@ flowchart LR
 - 설정: [`nav2_params.yaml`](src/pinky_navigation/params/nav2_params.yaml)
 
 ## 카메라·LiDAR 기반 장애물 인식
+
+다음은 팀의 장애물 검출 결과가 제가 맡은 주행 제어로 이어지는 과정입니다.
 
 LiDAR만으로는 장애물의 종류를 구분하기 어려우므로 RGB 카메라의 YOLO 검출 결과와 LiDAR 측정 정보를 결합했습니다. 사람과 의자를 구분하고, 주행 경로를 기준으로 객체가 주행에 영향을 주는지 판단합니다.
 
